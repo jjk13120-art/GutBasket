@@ -1,0 +1,32 @@
+[
+  {
+    "id": "offer-winter-roast-2026",
+    "title": "Winter Roast Reserve — Extra 15% Off",
+    "description": "Enjoy fresh small-batch roasts delivered within 48 hours of roasting. Use code BREW15 on orders above ₹999.",
+    "start_date": "2026-01-01",
+    "expiry_date": "2027-12-31",
+    "discount_code": "BREW15",
+    "discount_details": "15% off orders above ₹999 + free standard shipping",
+    "badge": "ACTIVE OFFER"
+  },
+  {
+    "id": "offer-archive-2025",
+    "title": "Monsoon Harvest Early Bird",
+    "description": "Past seasonal offer for testing expired offer filtering.",
+    "start_date": "2025-06-01",
+    "expiry_date": "2025-09-30",
+    "discount_code": "MONSOON10",
+    "discount_details": "10% off single-origin beans",
+    "badge": "EXPIRED"
+  },
+  {
+    "id": "offer-future-2028",
+    "title": "Founder's Anniversary Reserve",
+    "description": "Scheduled future offer for testing upcoming offer filtering.",
+    "start_date": "2028-01-01",
+    "expiry_date": "2028-02-15",
+    "discount_code": "FOUNDER20",
+    "discount_details": "20% off all brewing gear",
+    "badge": "UPCOMING"
+  }
+]

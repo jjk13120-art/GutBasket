@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found — Daily Brew{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="glass-card" style="padding:3.5rem; text-align:center;">
+      <span class="eyebrow">404</span>
+      <h1 class="section-title">Brew Not Found</h1>
+      <p style="color:var(--text-muted); margin-bottom:1.5rem;">The page you requested does not exist or has been moved.</p>
+      <a href="{{ url_for('store.index') }}" class="btn btn-primary" data-nav-link>Return Home</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

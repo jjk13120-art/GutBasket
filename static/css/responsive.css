@@ -1,0 +1,76 @@
+/* Responsive Breakpoints for Tablet & Mobile */
+
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-lead {
+    margin-inline: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .cart-layout,
+  .chat-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .chat-window {
+    height: 520px;
+  }
+}
+
+@media (max-width: 768px) {
+  .unified-nav-inner {
+    padding: 0 1.15rem;
+  }
+
+  .unified-links {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 1rem;
+    right: 1rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    border-radius: 16px;
+    background: var(--luxury-black);
+    border: 1px solid var(--border-subtle);
+    padding: 0.75rem 1rem;
+    box-shadow: var(--shadow-card);
+    color: var(--ivory);
+  }
+
+  .unified-links.mobile-open {
+    display: flex;
+  }
+
+  .unified-mobile-btn {
+    display: inline-flex;
+  }
+
+  .unified-motion-btn {
+    display: none;
+  }
+
+  .hero-3d-stage {
+    height: 310px;
+  }
+
+  .hero-3d-rig {
+    transform: scale(0.85);
+  }
+
+  .cart-item {
+    grid-template-columns: 64px 1fr;
+  }
+
+  .msg-bubble {
+    max-width: 90%;
+  }
+}

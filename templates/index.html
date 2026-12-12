@@ -1,0 +1,1128 @@
+{% extends "base.html" %}
+{% block title %}Daily Brew — Cold Brew Coffee{% endblock %}
+{% block html_class %}hero-mode{% endblock %}
+{% block body_class %}hero-mode{% endblock %}
+
+{% block head_extra %}
+<style>
+  html.hero-mode, body.hero-mode {
+    height: 100%;
+    overflow: hidden;
+    background: #04070e;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .hero {
+    position: relative;
+    width: 100vw;
+    height: 100svh;
+    overflow: hidden;
+    background: #04070e;
+    --u: 1px;
+    --ox: 0px;
+    --oy: 0px;
+    --nu: 1px;
+    --navInk: #F5F0E8;
+  }
+
+  /* Slides */
+  .slide {
+    position: absolute;
+    inset: 0;
+    background: var(--stage);
+    z-index: 0;
+    visibility: hidden;
+    opacity: 0;
+  }
+  .slide.is-on {
+    z-index: 2;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  /* Art (1440 x 900 design frame) */
+  .art {
+    position: absolute;
+    left: var(--ox);
+    top: var(--oy);
+    width: calc(1440 * var(--u));
+    height: calc(900 * var(--u));
+    overflow: hidden;
+    --mx: 0%;
+    --my: 0%;
+    --mb: 0%;
+  }
+  .hero.gx .art { --mx: 7%; }
+  .hero.gy .art { --my: 6%; --mb: 6%; }
+  .hero.sm .art { --my: 9%; --mb: 24%; }
+
+  .art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, var(--stage) 0%, transparent var(--mx)),
+      linear-gradient(270deg, var(--stage) 0%, transparent var(--mx)),
+      linear-gradient(180deg, var(--stage) 0%, transparent var(--my)),
+      linear-gradient(0deg, var(--stage) 0%, transparent var(--mb));
+  }
+
+  .mv {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    will-change: transform;
+  }
+
+  .mv > img.plate {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2048 / 1280;
+    object-fit: cover;
+    object-position: 50% 0;
+    pointer-events: none;
+  }
+
+  i.mir {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-image: var(--img);
+    background-position: 50% 0;
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+    transform: scaleX(-1);
+    pointer-events: none;
+  }
+  i.mir.l { right: 100%; }
+  i.mir.r { left: 100%; }
+
+  .vid {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 90%;
+    transform: translateY(var(--vy)) scale(var(--vs));
+    transform-origin: 50% 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .vid.on { opacity: 1; }
+
+  .vid img.pre {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+
+  .vid video,
+  .vid canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+  }
+  .vid video { opacity: 0; }
+  .vid video.on { opacity: 1; }
+
+  i.seam {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-image: var(--img);
+    background-position: 0 0;
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, transparent 77.4%, #000 90%);
+    mask-image: linear-gradient(180deg, transparent 77.4%, #000 90%);
+    pointer-events: none;
+  }
+
+  /* Copy block */
+  .copy {
+    position: absolute;
+    left: calc(var(--ox) + 320 * var(--u));
+    top: calc(var(--oy) + 491 * var(--u));
+    width: calc(801 * var(--u));
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: var(--ink);
+    will-change: transform;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(43 * var(--u));
+    padding: 0 calc(19 * var(--u)) 0 calc(20.5 * var(--u));
+    border: calc(1.6 * var(--u)) solid var(--pill);
+    border-radius: 999px;
+    color: var(--pill);
+    font-family: Archivo, sans-serif;
+    font-weight: 760;
+    font-stretch: 115%;
+    font-size: calc(15.4 * var(--u));
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .hl {
+    margin-top: calc(12 * var(--u));
+    font-family: Archivo, sans-serif;
+    font-weight: 900;
+    font-stretch: 112%;
+    font-size: calc(83 * var(--u));
+    line-height: calc(71 * var(--u));
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+  }
+  .hl span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .body {
+    margin-top: calc(8 * var(--u));
+    font-family: Inter, system-ui, sans-serif;
+    font-weight: 400;
+    font-size: calc(16 * var(--u));
+    line-height: calc(24 * var(--u));
+    color: var(--muted);
+  }
+  .body span { display: block; }
+
+  .btns {
+    margin-top: calc(17 * var(--u));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(15 * var(--u));
+  }
+
+  .hero .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(152 * var(--u));
+    height: calc(45 * var(--u));
+    padding: 0;
+    border-radius: 999px;
+    font-family: Inter, system-ui, sans-serif;
+    font-weight: 550;
+    font-size: calc(13.6 * var(--u));
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.35s cubic-bezier(.2,.7,.2,1);
+  }
+  .hero .btn:hover { transform: translateY(-1px); }
+  .hero .btn.fill {
+    background: var(--fill);
+    color: var(--fillInk);
+    border: none;
+  }
+  .hero .btn.line {
+    border: calc(1.6 * var(--u)) solid var(--line);
+    color: var(--lineInk);
+    background: transparent;
+  }
+
+  /* Arrows */
+  .arrow {
+    position: absolute;
+    top: calc(var(--oy) + 367 * var(--u));
+    width: max(32px, calc(46 * var(--u)));
+    height: max(32px, calc(46 * var(--u)));
+    border-radius: 50%;
+    background: #F5F0E8;
+    border: none;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(11,9,8,.22);
+    transition: transform 0.25s cubic-bezier(.2,.7,.2,1);
+  }
+  .arrow:hover { transform: scale(1.06); }
+  #prev { left: calc(20 * var(--nu)); }
+  #next { right: calc(20 * var(--nu)); }
+  .arrow svg { width: 42%; height: 42%; display: block; }
+
+  /* Dashes */
+  .dashes {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--oy) + 843 * var(--u));
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: calc(8 * var(--u));
+    z-index: 5;
+  }
+  .dash {
+    position: relative;
+    width: calc(46 * var(--u));
+    height: max(3px, calc(4 * var(--u)));
+    background: var(--navInk);
+    opacity: 0.32;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: opacity 0.45s ease, background 0.45s ease;
+  }
+  .dash::before { content: ""; position: absolute; inset: -10px; }
+  .dash.is-on { opacity: 1; }
+
+  /* Flying can */
+  div.fly {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 120;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    border-radius: 13% / 4.2%;
+    filter: drop-shadow(0 14px 18px rgba(0,0,0,.28));
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+  }
+
+  .ghost-art {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  .ghost-copy { pointer-events: none; }
+
+  /* Mobile / Small layout */
+  .hero.sm .copy {
+    left: 16px;
+    right: 16px;
+    width: auto;
+    top: calc(var(--oy) + 505 * var(--u));
+  }
+  .hero.sm .tag {
+    height: 34px;
+    font-size: 12.5px;
+    padding: 0 15px 0 16px;
+    border-width: 1.4px;
+  }
+  .hero.sm .hl {
+    margin-top: 14px;
+    font-size: min(76px, 11.4vw);
+    line-height: 0.88;
+  }
+  .hero.sm .body {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 22px;
+    max-width: 30em;
+  }
+  .hero.sm .body span { display: inline; }
+  .hero.sm .body span + span::before { content: " "; }
+  .hero.sm .btns { margin-top: 16px; gap: 12px; }
+  .hero.sm .btn {
+    height: 44px;
+    width: auto;
+    padding: 0 24px;
+    font-size: 14.5px;
+  }
+  .hero.sm .btn.line { border-width: 1.4px; }
+  .hero.sm .arrow {
+    top: calc(var(--oy) + 300 * var(--u));
+    width: 40px;
+    height: 40px;
+  }
+  .hero.sm #prev { left: 12px; }
+  .hero.sm #next { right: 12px; }
+  .hero.sm .dashes { top: auto; bottom: 24px; gap: 7px; }
+  .hero.sm .dash { width: 34px; height: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vid { display: none !important; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero" id="hero">
+  <!-- Slide 1: Classic Cold Brew -->
+  <div class="slide is-on" data-index="0" data-product-id="db-classic-cold-brew-6pack" aria-hidden="false"
+    style="--stage:#04070e; --ink:#F5F0E8; --muted:#C69A70; --pill:#C69A70; --fill:#8F2028; --fillInk:#F5F0E8; --line:#C69A70; --lineInk:#F5F0E8; --navInk:#F5F0E8;">
+    <div class="art">
+      <div class="mv" style="--img:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261207_100911_51b2fc42-b0ba-407a-9eeb-28b15bf816d4.png&w=2048&q=85');">
+        <img class="plate" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261207_100911_51b2fc42-b0ba-407a-9eeb-28b15bf816d4.png&w=2048&q=85" alt="Daily Brew Classic Cold Brew can beside an iced coffee glass with floating ice and coffee beans" />
+        <i class="mir l" aria-hidden="true"></i>
+        <i class="mir r" aria-hidden="true"></i>
+        <div class="vid" style="--vy:0.185%; --vs:0.9975;">
+          <img class="pre" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261207_170409_496bb6ca-6c0d-4197-951a-e70c7912f5d8.png&w=1920&q=85" alt="" />
+          <video muted playsinline disablepictureinpicture crossorigin="anonymous" preload="auto"
+            src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261207_171126_15e61ce1-6cae-42cf-b9b6-e20890026358.mp4"></video>
+        </div>
+        <i class="seam" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="copy">
+      <span class="tag">SLOW STEEPED</span>
+      <h1 class="hl"><span>Classic</span><span>Cold Brew</span></h1>
+      <p class="body">
+        <span>Bold, smooth 18-hour Arabica cold brew, crafted for late hours.</span>
+        <span>Less acidity. More flavour.</span>
+      </p>
+      <div class="btns">
+        <a href="{{ url_for('store.cart_page') }}" class="btn fill shop-btn" data-product-id="db-classic-cold-brew-6pack">Shop Now</a>
+        <a href="{{ url_for('store.product_detail', product_id='db-classic-cold-brew-6pack') }}" class="btn line" data-nav-link>Learn More</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2: Hazelnut Cold Brew -->
+  <div class="slide" data-index="1" data-product-id="db-hazelnut-cold-brew-6pack" aria-hidden="true"
+    style="--stage:#c3cdd7; --ink:#0B0908; --muted:#3B211A; --pill:#8F2028; --fill:#8F2028; --fillInk:#F5F0E8; --line:#24130F; --lineInk:#0B0908; --navInk:#0B0908;">
+    <div class="art">
+      <div class="mv" style="--img:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261207_100950_60a756f6-7fc8-4ccd-9cbd-0de684c1e8c1.png&w=2048&q=85');">
+        <img class="plate" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261207_100950_60a756f6-7fc8-4ccd-9cbd-0de684c1e8c1.png&w=2048&q=85" alt="Daily Brew Hazelnut Cold Brew can beside an iced coffee with a sweet cream swirl, ice and vanilla pods" />
+        <i class="mir l" aria-hidden="true"></i>
+        <i class="mir r" aria-hidden="true"></i>
+        <div class="vid" style="--vy:0.185%; --vs:0.9975;">
+          <img class="pre" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261207_170412_91af67a7-5b84-4fc2-9424-430922c7bcd8.png&w=1920&q=85" alt="" />
+          <video muted playsinline disablepictureinpicture crossorigin="anonymous" preload="metadata"
+            src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261207_171129_335a7aa6-dc67-4871-bf0c-3f650ed4e3ef.mp4"></video>
+        </div>
+        <i class="seam" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="copy">
+      <span class="tag">ROASTED HAZELNUT</span>
+      <h2 class="hl"><span>Hazelnut</span><span>Cold Brew</span></h2>
+      <p class="body">
+        <span>Silky roasted hazelnut swirled into our slow cold brew.</span>
+        <span>Soft, smooth and chilled.</span>
+      </p>
+      <div class="btns">
+        <a href="{{ url_for('store.cart_page') }}" class="btn fill shop-btn" data-product-id="db-hazelnut-cold-brew-6pack">Shop Now</a>
+        <a href="{{ url_for('store.product_detail', product_id='db-hazelnut-cold-brew-6pack') }}" class="btn line" data-nav-link>Learn More</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3: Espresso Reserve -->
+  <div class="slide" data-index="2" data-product-id="db-espresso-roast" aria-hidden="true"
+    style="--stage:#0a0500; --ink:#F5F0E8; --muted:#C69A70; --pill:#C69A70; --fill:#8F2028; --fillInk:#F5F0E8; --line:#C69A70; --lineInk:#F5F0E8; --navInk:#F5F0E8;">
+    <div class="art">
+      <div class="mv" style="--img:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261207_100953_8fcb15c8-0bf8-42f4-9af1-5aa97c9dafa4.png&w=2048&q=85');">
+        <img class="plate" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261207_100953_8fcb15c8-0bf8-42f4-9af1-5aa97c9dafa4.png&w=2048&q=85" alt="Daily Brew Espresso Reserve beside an iced coffee with caramel drizzle, beans and caramel pieces" />
+        <i class="mir l" aria-hidden="true"></i>
+        <i class="mir r" aria-hidden="true"></i>
+        <div class="vid" style="--vy:0.37%; --vs:0.9975;">
+          <img class="pre" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261207_170414_3c6580f1-b6de-4bd3-8850-3a37d28d9068.png&w=1920&q=85" alt="" />
+          <video muted playsinline disablepictureinpicture crossorigin="anonymous" preload="metadata"
+            src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261207_171132_e50ba198-be5e-4477-9661-dfc3e41d5d9d.mp4"></video>
+        </div>
+        <i class="seam" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="copy">
+      <span class="tag">SINGLE ORIGIN</span>
+      <h2 class="hl"><span>Espresso</span><span>Reserve</span></h2>
+      <p class="body">
+        <span>Golden caramel notes folded into dark, velvety small-batch coffee.</span>
+        <span>Rich, smooth and mellow.</span>
+      </p>
+      <div class="btns">
+        <a href="{{ url_for('store.cart_page') }}" class="btn fill shop-btn" data-product-id="db-espresso-roast">Shop Now</a>
+        <a href="{{ url_for('store.product_detail', product_id='db-espresso-roast') }}" class="btn line" data-nav-link>Learn More</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Side Arrows -->
+  <button class="arrow" id="prev" type="button" aria-label="Previous slide">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#0B0908" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <button class="arrow" id="next" type="button" aria-label="Next slide">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#0B0908" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+
+  <!-- Fixed Dashes -->
+  <div class="dashes" id="dashes" role="tablist" aria-label="Slides">
+    <button class="dash is-on" type="button" role="tab" aria-selected="true" aria-label="Classic Cold Brew" data-index="0"></button>
+    <button class="dash" type="button" role="tab" aria-selected="false" aria-label="Hazelnut Cold Brew" data-index="1"></button>
+    <button class="dash" type="button" role="tab" aria-selected="false" aria-label="Espresso Reserve" data-index="2"></button>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(() => {
+  const hero = document.getElementById("hero");
+  const header = document.getElementById("unified-header");
+  const slides = Array.from(hero.querySelectorAll(".slide"));
+  const dashes = Array.from(document.querySelectorAll(".dash"));
+  const prevBtn = document.getElementById("prev");
+  const nextBtn = document.getElementById("next");
+  const cartEl = document.getElementById("cart");
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const isReduced = () => reducedMotion.matches;
+
+  const K = 2302, P = 2.4, oldCopy = 1.13, A = 214, T0 = 0.533, TAU = 0.197;
+  const CAP = 900, inArt = 0.47, F0 = 0.18, F1 = 0.82, END = 1.7, V0 = 750, KS = 0.07;
+
+  let cur = 0;
+  let uVal = 1;
+  let anim = null;
+  let autoTimer = null;
+  let cartCount = Number({{ cart_count|default(0) }});
+  let warmed = false;
+
+  const smoothstep = (x) => {
+    const c = Math.max(0, Math.min(1, x));
+    return c * c * (3 - 2 * c);
+  };
+
+  function fit() {
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const sm = W <= 820 || H > W;
+    let u, ox, oy, nu;
+
+    hero.classList.toggle("sm", sm);
+
+    if (!sm) {
+      const contain = Math.min(W / 1440, H / 900);
+      const cover = Math.max(W / 1440, H / 900);
+      nu = Math.min(W / 1440, Math.max(H / 900, 0.8));
+      u = Math.min(cover, contain * 1.12, (H - 68 * nu) / 790);
+      ox = (W - 1440 * u) / 2;
+      oy = Math.min((H - 900 * u) / 2, H - 870 * u);
+    } else {
+      let maxCopyH = 240;
+      slides.forEach((s) => {
+        const h = s.querySelector(".copy").offsetHeight;
+        if (h > maxCopyH) maxCopyH = h;
+      });
+      const navH = 64, dashH = 64;
+      u = Math.min(W / 600, (H - navH - dashH - maxCopyH - 8) / 425);
+      ox = W / 2 - 728 * u;
+      oy = navH + Math.max(0, (H - navH - dashH - (425 * u + maxCopyH)) / 2) - 80 * u;
+      nu = Math.max(0.62, Math.min(W / 760, 1));
+    }
+
+    uVal = u;
+    hero.style.setProperty("--u", `${u}px`);
+    hero.style.setProperty("--ox", `${ox}px`);
+    hero.style.setProperty("--oy", `${oy}px`);
+    hero.style.setProperty("--nu", `${nu}px`);
+    if (header) header.style.setProperty("--nu", `${nu}px`);
+    hero.classList.toggle("gx", ox > 0.5);
+    hero.classList.toggle("gy", oy > 0.5);
+  }
+
+  function setActiveUI(idx) {
+    const navInk = getComputedStyle(slides[idx]).getPropertyValue("--navInk").trim();
+    hero.style.setProperty("--navInk", navInk);
+    if (header) header.style.setProperty("--navInk", navInk);
+    dashes.forEach((d, i) => {
+      const on = i === idx;
+      d.classList.toggle("is-on", on);
+      d.setAttribute("aria-selected", String(on));
+    });
+  }
+
+  function startClip(idx) {
+    if (isReduced()) return;
+    const s = slides[idx];
+    const vidBox = s.querySelector(".vid");
+    const video = vidBox.querySelector("video");
+    vidBox.classList.add("on");
+    video.classList.remove("on");
+    video.currentTime = 0;
+    video.defaultPlaybackRate = 1.5;
+    video.playbackRate = 1.5;
+
+    const showVideo = () => video.classList.add("on");
+    if (typeof video.requestVideoFrameCallback === "function") {
+      video.requestVideoFrameCallback(() => showVideo());
+    }
+    video.addEventListener("playing", showVideo, { once: true });
+
+    const p = video.play();
+    if (p && typeof p.catch === "function") p.catch(() => {});
+  }
+
+  function stopClip(idx) {
+    const s = slides[idx];
+    const vidBox = s.querySelector(".vid");
+    const video = vidBox.querySelector("video");
+    video.pause();
+    video.classList.remove("on");
+    vidBox.classList.remove("on");
+  }
+
+  function warmOthers() {
+    if (warmed || isReduced()) return;
+    warmed = true;
+    [1, 2].forEach((idx, offset) => {
+      setTimeout(() => {
+        const video = slides[idx].querySelector("video");
+        const p = video.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            setTimeout(() => {
+              video.pause();
+              video.currentTime = 0;
+            }, 120);
+          }).catch(() => {});
+        }
+      }, offset * 220);
+    });
+  }
+
+  function makeArtGhosts(slide) {
+    const mv = slide.querySelector(".mv");
+    const vidBox = mv.querySelector(".vid");
+    const video = vidBox.querySelector("video");
+    const pre = vidBox.querySelector("img.pre");
+    const ghosts = [];
+
+    let snapCanvas = null;
+    if (vidBox.classList.contains("on")) {
+      snapCanvas = document.createElement("canvas");
+      snapCanvas.width = 960;
+      snapCanvas.height = 540;
+      const ctx = snapCanvas.getContext("2d");
+      try {
+        if (video.classList.contains("on") && video.readyState >= 2) {
+          ctx.drawImage(video, 0, 0, 960, 540);
+        } else if (pre.complete && pre.naturalWidth > 0) {
+          const srcH = pre.naturalWidth * (9 / 16);
+          ctx.drawImage(pre, 0, 0, pre.naturalWidth, srcH, 0, 0, 960, 540);
+        }
+      } catch {}
+    }
+
+    for (let i = 0; i < 3; i++) {
+      const g = document.createElement("div");
+      g.className = "mv ghost-art";
+      g.style.cssText = mv.style.cssText;
+      g.style.position = "absolute";
+      g.style.inset = "0";
+      g.style.opacity = "0.001";
+      g.setAttribute("aria-hidden", "true");
+
+      const plateClone = mv.querySelector("img.plate").cloneNode(false);
+      plateClone.alt = "";
+      g.appendChild(plateClone);
+      g.appendChild(mv.querySelector("i.mir.l").cloneNode(false));
+      g.appendChild(mv.querySelector("i.mir.r").cloneNode(false));
+
+      if (snapCanvas) {
+        const gVid = document.createElement("div");
+        gVid.className = "vid on";
+        gVid.style.cssText = vidBox.style.cssText;
+        const cCopy = document.createElement("canvas");
+        cCopy.width = 960;
+        cCopy.height = 540;
+        cCopy.getContext("2d").drawImage(snapCanvas, 0, 0);
+        gVid.appendChild(cCopy);
+        g.appendChild(gVid);
+      }
+
+      g.appendChild(mv.querySelector("i.seam").cloneNode(false));
+      mv.parentElement.appendChild(g);
+      ghosts.push(g);
+    }
+    return ghosts;
+  }
+
+  function makeCopyGhosts(slide) {
+    const copy = slide.querySelector(".copy");
+    const ghosts = [];
+    for (let i = 0; i < 9; i++) {
+      const c = copy.cloneNode(true);
+      c.classList.add("ghost-copy");
+      c.inert = true;
+      c.setAttribute("aria-hidden", "true");
+      c.querySelectorAll("img").forEach((im) => (im.alt = ""));
+      c.style.opacity = "0.001";
+      slide.appendChild(c);
+      ghosts.push(c);
+    }
+    return ghosts;
+  }
+
+  function cleanupAnim(state, keepIdx) {
+    if (!state) return;
+    if (state.raf) cancelAnimationFrame(state.raf);
+    state.oldArtGhosts.forEach((el) => el.remove());
+    state.oldCopyGhosts.forEach((el) => el.remove());
+    state.newArtGhosts.forEach((el) => el.remove());
+    state.newCopyGhosts.forEach((el) => el.remove());
+
+    slides.forEach((s, i) => {
+      const mv = s.querySelector(".mv");
+      const copy = s.querySelector(".copy");
+      mv.style.transform = "";
+      mv.style.opacity = "";
+      copy.style.transform = "";
+      copy.style.opacity = "";
+      if (i !== keepIdx) {
+        s.classList.remove("is-on");
+        s.style.zIndex = "";
+        s.style.opacity = "";
+        s.style.visibility = "hidden";
+        s.setAttribute("aria-hidden", "true");
+        stopClip(i);
+      } else {
+        s.classList.add("is-on");
+        s.style.zIndex = "2";
+        s.style.opacity = "1";
+        s.style.visibility = "visible";
+        s.setAttribute("aria-hidden", "false");
+      }
+    });
+  }
+
+  function applySmear(mainEl, ghosts, baseX, speed, isPlate) {
+    const L = Math.min(220, Math.max(0, speed - V0) * KS);
+    const u = uVal;
+    const n = ghosts.length + 1;
+
+    if (L < 1.5) {
+      const tStr = `translate3d(${(baseX * u).toFixed(2)}px,0,0)`;
+      mainEl.style.transform = tStr;
+      mainEl.style.opacity = "1";
+      ghosts.forEach((g) => {
+        g.style.transform = tStr;
+        g.style.opacity = "0.001";
+      });
+      return;
+    }
+
+    const plateOps = [1, 0.5, 1 / 3, 0.25];
+    const textW = 1 - 0.75 * Math.min(1, L / 20);
+    const all = [mainEl, ...ghosts];
+    all.forEach((el, j) => {
+      const offset = (j / (n - 1) - 0.5) * L;
+      el.style.transform = `translate3d(${((baseX + offset) * u).toFixed(2)}px,0,0)`;
+      el.style.opacity = String(isPlate ? plateOps[j] : textW);
+    });
+  }
+
+  function go(nextIdx, explicitDir) {
+    const total = slides.length;
+    const target = ((nextIdx % total) + total) % total;
+    if (target === cur && !anim) return;
+
+    const d = explicitDir || (target > cur ? 1 : -1);
+    let carry = 0;
+    if (anim) {
+      carry = anim.lastDir * anim.lastIx;
+      cleanupAnim(anim, anim.newIdx);
+      cur = anim.newIdx;
+      anim = null;
+      if (target === cur) return;
+    }
+
+    const oldIdx = cur;
+    cur = target;
+    resetAutoplay();
+
+    if (isReduced()) {
+      slides.forEach((s, i) => {
+        const on = i === target;
+        s.classList.toggle("is-on", on);
+        s.style.visibility = on ? "visible" : "hidden";
+        s.style.opacity = on ? "1" : "0";
+        s.style.zIndex = on ? "2" : "0";
+        s.setAttribute("aria-hidden", String(!on));
+      });
+      setActiveUI(target);
+      return;
+    }
+
+    const oldSlide = slides[oldIdx];
+    const newSlide = slides[target];
+
+    slides.forEach((s, i) => {
+      if (i !== oldIdx && i !== target) {
+        s.classList.remove("is-on");
+        s.style.visibility = "hidden";
+        s.style.opacity = "0";
+        s.style.zIndex = "0";
+        stopClip(i);
+      }
+    });
+
+    oldSlide.style.zIndex = "1";
+    oldSlide.style.visibility = "visible";
+    oldSlide.style.opacity = "1";
+
+    newSlide.classList.add("is-on");
+    newSlide.style.zIndex = "2";
+    newSlide.style.visibility = "visible";
+    newSlide.style.opacity = "0.001";
+    newSlide.setAttribute("aria-hidden", "false");
+    oldSlide.setAttribute("aria-hidden", "true");
+
+    startClip(target);
+
+    const state = {
+      oldIdx,
+      newIdx: target,
+      lastDir: d,
+      lastIx: CAP,
+      oldMv: oldSlide.querySelector(".mv"),
+      oldCopyEl: oldSlide.querySelector(".copy"),
+      newMv: newSlide.querySelector(".mv"),
+      newCopyEl: newSlide.querySelector(".copy"),
+      oldArtGhosts: makeArtGhosts(oldSlide),
+      oldCopyGhosts: makeCopyGhosts(oldSlide),
+      newArtGhosts: makeArtGhosts(newSlide),
+      newCopyGhosts: makeCopyGhosts(newSlide),
+      startTime: performance.now(),
+      uiSwitched: false,
+      raf: null,
+    };
+    anim = state;
+
+    const tick = (now) => {
+      if (anim !== state) return;
+      const t = (now - state.startTime) / 1000;
+      const f = smoothstep((t - F0) / (F1 - F0));
+      newSlide.style.opacity = String(Math.max(f, 0.001));
+
+      if (!state.uiSwitched && f >= 0.5) {
+        state.uiSwitched = true;
+        setActiveUI(target);
+      }
+
+      if (f < 1) {
+        const baseOut = d * (-K * Math.pow(t, P));
+        const outVel = K * P * Math.pow(Math.max(t, 0.0001), P - 1);
+        applySmear(state.oldMv, state.oldArtGhosts, baseOut + carry * inArt, outVel, true);
+        applySmear(state.oldCopyEl, state.oldCopyGhosts, baseOut * oldCopy + carry, outVel * oldCopy, false);
+      } else {
+        oldSlide.style.visibility = "hidden";
+      }
+
+      const rawIx = A * Math.exp(-(t - T0) / TAU);
+      const capped = rawIx > CAP;
+      const ix = capped ? CAP : rawIx;
+      state.lastIx = ix;
+      const inVel = capped ? 0 : ix / TAU;
+
+      applySmear(state.newCopyEl, state.newCopyGhosts, d * ix, inVel, false);
+      applySmear(state.newMv, state.newArtGhosts, d * ix * inArt, inVel * inArt, true);
+
+      if (t >= END) {
+        cleanupAnim(state, target);
+        anim = null;
+        return;
+      }
+      state.raf = requestAnimationFrame(tick);
+    };
+
+    state.raf = requestAnimationFrame(tick);
+  }
+
+  function resetAutoplay() {
+    if (autoTimer) clearInterval(autoTimer);
+    if (isReduced() || document.hidden) return;
+    autoTimer = setInterval(() => go(cur + 1, 1), 4500);
+  }
+
+  let lastStepAt = -Infinity;
+  let queuedStep = null;
+  let queueTimer = null;
+
+  function requestStep(dir) {
+    const next = cur + dir;
+    if (next < 0 || next >= slides.length) return;
+    const now = performance.now();
+    const elapsed = now - lastStepAt;
+
+    if (elapsed >= 1100) {
+      lastStepAt = now;
+      go(next, dir);
+    } else {
+      queuedStep = { dir, at: now };
+      if (!queueTimer) {
+        queueTimer = setTimeout(() => {
+          queueTimer = null;
+          if (!queuedStep) return;
+          const q = queuedStep;
+          queuedStep = null;
+          if (performance.now() - q.at < 1600) {
+            const target = cur + q.dir;
+            if (target >= 0 && target < slides.length) {
+              lastStepAt = performance.now();
+              go(target, q.dir);
+            }
+          }
+        }, 1100 - elapsed);
+      }
+    }
+  }
+
+  let wheelHistory = [];
+  let wheelLastAt = 0;
+  let wheelDir = 0;
+  let wheelArmed = true;
+
+  window.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    let dx = e.deltaX, dy = e.deltaY;
+    if (e.deltaMode === 1) { dx *= 40; dy *= 40; }
+    else if (e.deltaMode === 2) { dx *= window.innerHeight; dy *= window.innerHeight; }
+
+    const raw = Math.abs(dy) >= Math.abs(dx) ? dy : dx;
+    const a = Math.abs(raw);
+    if (a < 1) return;
+
+    const dir = raw > 0 ? 1 : -1;
+    const now = performance.now();
+    const inWindow = now - lastStepAt < 1100;
+    const gapLimit = inWindow ? 400 : 180;
+
+    if (now - wheelLastAt > gapLimit || dir !== wheelDir) {
+      wheelHistory = [];
+      wheelArmed = true;
+    }
+    wheelLastAt = now;
+    wheelDir = dir;
+
+    const prev = wheelHistory.length ? wheelHistory[wheelHistory.length - 1] : 0;
+    if (prev > 0 && a < prev * 0.97) {
+      wheelArmed = true;
+    }
+
+    const recent4 = wheelHistory.slice(-4);
+    const avg4 = recent4.length ? recent4.reduce((s, v) => s + v, 0) / recent4.length : 0;
+
+    if (wheelArmed && (wheelHistory.length === 0 || (a > avg4 * 1.35 + 2 && a > prev * 1.1))) {
+      wheelArmed = false;
+      requestStep(dir);
+    } else if (wheelHistory.length >= 2 && a >= avg4 * 0.98 && a >= 8 && now - lastStepAt >= 1100) {
+      requestStep(dir);
+    }
+
+    wheelHistory.push(a);
+    if (wheelHistory.length > 8) wheelHistory.shift();
+  }, { passive: false });
+
+  let touchStartX = 0, touchStartY = 0;
+  window.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  window.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
+
+  window.addEventListener("touchend", (e) => {
+    if (!e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) <= 40) return;
+    if (Math.abs(dx) >= Math.abs(dy)) {
+      requestStep(dx < 0 ? 1 : -1);
+    } else {
+      requestStep(dy < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowRight" || e.key === "PageDown" || (e.key === " " && e.target === document.body)) {
+      e.preventDefault();
+      requestStep(1);
+    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft" || e.key === "PageUp") {
+      e.preventDefault();
+      requestStep(-1);
+    }
+  });
+
+  prevBtn.addEventListener("click", () => go(cur - 1, -1));
+  nextBtn.addEventListener("click", () => go(cur + 1, 1));
+  dashes.forEach((d) => {
+    d.addEventListener("click", () => {
+      const idx = Number(d.dataset.index);
+      if (idx === cur) { resetAutoplay(); return; }
+      go(idx, idx < cur ? -1 : 1);
+    });
+  });
+
+  function bumpCart(nextServerCount) {
+    cartCount = typeof nextServerCount === "number" ? nextServerCount : cartCount + 1;
+    cartEl.setAttribute("aria-label", `Cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`);
+
+    if (!isReduced()) {
+      cartEl.animate(
+        [
+          { transform: "scale(1, 1)" },
+          { transform: "scale(1.14, 0.84)", offset: 0.28 },
+          { transform: "scale(0.95, 1.08)", offset: 0.58 },
+          { transform: "scale(1.02, 0.98)", offset: 0.8 },
+          { transform: "scale(1, 1)" },
+        ],
+        { duration: 560, easing: "ease-out" }
+      );
+    }
+
+    const badge = document.getElementById("nav-cart-count");
+    if (badge) {
+      const firstAdd = badge.classList.contains("is-empty");
+      badge.classList.remove("is-empty");
+      badge.textContent = String(cartCount);
+      if (!isReduced()) {
+        badge.animate(
+          [
+            { transform: `scale(${firstAdd ? 0 : 1})` },
+            { transform: "scale(1.35)", offset: 0.45 },
+            { transform: "scale(1)" },
+          ],
+          { duration: 420, easing: "cubic-bezier(.2,.7,.3,1)", fill: "forwards" }
+        );
+      }
+    }
+  }
+
+  async function addProductToSessionCart(productId) {
+    try {
+      const res = await fetch("/api/cart/add", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ product_id: productId, quantity: 1 }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        return data.item_count;
+      }
+    } catch {}
+    return null;
+  }
+
+  document.querySelectorAll(".shop-btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      resetAutoplay();
+      const productId = btn.dataset.productId || slides[cur].dataset.productId;
+      const cartPromise = addProductToSessionCart(productId);
+
+      if (isReduced()) {
+        cartPromise.then((cnt) => bumpCart(cnt));
+        return;
+      }
+
+      const slide = slides[cur];
+      const plateImg = slide.querySelector("img.plate");
+      const imgRect = plateImg.getBoundingClientRect();
+      const cartRect = cartEl.getBoundingClientRect();
+      const k = imgRect.width / 2048;
+
+      const canW = 224 * k;
+      const canH = 564 * k;
+      const sx = imgRect.left + (806 + 112) * k;
+      const sy = imgRect.top + (134 + 282) * k;
+      const ex = cartRect.left + cartRect.width / 2;
+      const ey = cartRect.top + 0.55 * cartRect.height;
+      const cx = sx + 0.8 * (ex - sx);
+      const cy = Math.max(6, ey - 80);
+
+      const fly = document.createElement("div");
+      fly.className = "fly";
+      fly.style.width = `${canW}px`;
+      fly.style.height = `${canH}px`;
+      fly.style.backgroundImage = `url('${plateImg.currentSrc || plateImg.src}')`;
+      fly.style.backgroundSize = `${imgRect.width}px auto`;
+      fly.style.backgroundPosition = `${-806 * k}px ${-134 * k}px`;
+      document.body.appendChild(fly);
+
+      const endScale = (0.95 * cartRect.height) / canH;
+      const startTime = performance.now();
+      const duration = 1050;
+      const easeInOutCubic = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+
+      const step = (now) => {
+        const rawP = Math.min(1, (now - startTime) / duration);
+        const t = easeInOutCubic(rawP);
+
+        const x = (1 - t) * (1 - t) * sx + 2 * (1 - t) * t * cx + t * t * ex;
+        const y = (1 - t) * (1 - t) * sy + 2 * (1 - t) * t * cy + t * t * ey;
+
+        const lift = rawP < 0.14 ? 1 + 0.06 * Math.sin((rawP / 0.14) * (Math.PI / 2)) : 1.06;
+        const scale = lift * (1 + (endScale - 1) * Math.pow(t, 0.6));
+        const rot = 14 * Math.sin(Math.PI * t);
+        const opacity = rawP > 0.9 ? 1 - (rawP - 0.9) / 0.1 : 1;
+
+        fly.style.transform = `translate3d(${(x - canW / 2).toFixed(2)}px, ${(y - canH / 2).toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+        fly.style.opacity = String(opacity);
+
+        if (rawP < 1) {
+          requestAnimationFrame(step);
+        } else {
+          fly.remove();
+          cartPromise.then((cnt) => bumpCart(cnt));
+        }
+      };
+      requestAnimationFrame(step);
+    });
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      if (autoTimer) clearInterval(autoTimer);
+      slides[cur].querySelector("video").pause();
+    } else {
+      resetAutoplay();
+      const v = slides[cur].querySelector("video");
+      if (!isReduced() && v.currentTime < (v.duration || 5)) {
+        const p = v.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      }
+    }
+  });
+
+  fit();
+  window.addEventListener("resize", fit);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fit);
+  }
+  setActiveUI(0);
+
+  Promise.all(
+    slides.map((s) => {
+      const img = s.querySelector("img.plate");
+      return typeof img.decode === "function" ? img.decode().catch(() => {}) : Promise.resolve();
+    })
+  ).then(() => {
+    startClip(0);
+    slides[0].querySelector("video").addEventListener("playing", warmOthers, { once: true });
+    resetAutoplay();
+  });
+})();
+</script>
+{% endblock %}

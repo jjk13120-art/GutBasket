@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "question": "What coffee products does Daily Brew sell?",
+    "expected_intent": "product_catalog",
+    "expected_keywords": ["Arabica Reserve", "Espresso Roast", "Cold Brew", "549"]
+  },
+  {
+    "id": 2,
+    "question": "How much does shipping cost and when is it free?",
+    "expected_intent": "shipping_cost",
+    "expected_keywords": ["999", "69", "free"]
+  },
+  {
+    "id": 3,
+    "question": "How long does delivery take?",
+    "expected_intent": "delivery_timeline",
+    "expected_keywords": ["2", "4", "7", "business days"]
+  },
+  {
+    "id": 4,
+    "question": "What payment methods do you accept?",
+    "expected_intent": "payment_methods",
+    "expected_keywords": ["UPI", "Card", "COD"]
+  },
+  {
+    "id": 5,
+    "question": "Are there any active promo codes or discounts right now?",
+    "expected_intent": "active_discounts",
+    "expected_keywords": ["BREW15", "15%", "999"]
+  },
+  {
+    "id": 6,
+    "question": "How do I prepare the Cold Brew Concentrate?",
+    "expected_intent": "cold_brew_prep",
+    "expected_keywords": ["1:1", "dilute", "14 days"]
+  },
+  {
+    "id": 7,
+    "question": "What is your return policy for damaged brewing gear or coffee?",
+    "expected_intent": "return_policy",
+    "expected_keywords": ["48 hours", "replacement", "refund"]
+  },
+  {
+    "id": 8,
+    "question": "How long do refunds take to reflect in my bank?",
+    "expected_intent": "refund_timeline",
+    "expected_keywords": ["5", "7", "business days"]
+  },
+  {
+    "id": 9,
+    "question": "Which coffee is best for espresso and milk drinks?",
+    "expected_intent": "espresso_details",
+    "expected_keywords": ["Espresso Roast", "dark", "crema"]
+  },
+  {
+    "id": 10,
+    "question": "How should I brew Daily Brew coffee with a Pour-Over V60?",
+    "expected_intent": "brew_pourover",
+    "expected_keywords": ["1:15", "92", "bloom"]
+  },
+  {
+    "id": 11,
+    "question": "How should I store my coffee beans to keep them fresh?",
+    "expected_intent": "storage_freshness",
+    "expected_keywords": ["airtight", "60 days", "cool"]
+  },
+  {
+    "id": 12,
+    "question": "Can I cancel my order after it is placed?",
+    "expected_intent": "cancel_order",
+    "expected_keywords": ["Pending", "Processing", "Shipped"]
+  },
+  {
+    "id": 13,
+    "question": "My order was shipped 9 days ago and still hasn't arrived. What happens now?",
+    "expected_intent": "delivery_delay",
+    "expected_keywords": ["7 days", "flag", "Order ID"]
+  },
+  {
+    "id": 14,
+    "question": "What are your customer support hours?",
+    "expected_intent": "about_daily_brew",
+    "expected_keywords": ["Monday", "Saturday", "9:00 AM", "7:00 PM"]
+  },
+  {
+    "id": 15,
+    "question": "How do you protect customer privacy and order data?",
+    "expected_intent": "privacy_security",
+    "expected_keywords": ["card", "server-side", "private"]
+  }
+]

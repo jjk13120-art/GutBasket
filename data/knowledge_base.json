@@ -1,0 +1,200 @@
+[
+  {
+    "id": "kb-01",
+    "category": "Products",
+    "intent": "product_catalog",
+    "keywords": ["coffee", "products", "roast", "arabica", "espresso", "cold brew", "hazelnut", "kettle", "kit", "price", "sell"],
+    "question": "What coffee products and gear does Daily Brew sell?",
+    "answer": "Daily Brew offers six signature items: Daily Brew Arabica Reserve (₹549), Daily Brew Espresso Roast (₹649), Daily Brew Cold Brew Concentrate (₹499), Daily Brew Hazelnut Drip (₹599), Daily Brew Pour-Over Starter Kit (₹1,299), and Daily Brew Precision Kettle (₹1,899).",
+    "deterministic": true
+  },
+  {
+    "id": "kb-02",
+    "category": "Products",
+    "intent": "arabica_details",
+    "keywords": ["arabica", "reserve", "chikmagalur", "single origin", "tasting notes", "medium roast"],
+    "question": "Tell me about Daily Brew Arabica Reserve.",
+    "answer": "Daily Brew Arabica Reserve is a 100% single-origin medium roast from Chikmagalur, Karnataka (250g pack, ₹549, 21% off ₹699). It features tasting notes of dark cocoa, toasted almond, and caramel, ideal for Pour-Over, French Press, and AeroPress.",
+    "deterministic": false
+  },
+  {
+    "id": "kb-03",
+    "category": "Products",
+    "intent": "espresso_details",
+    "keywords": ["espresso", "dark roast", "crema", "moka pot", "cappuccino", "latte", "milk"],
+    "question": "Which coffee is best for espresso or milk-based drinks?",
+    "answer": "Daily Brew Espresso Roast (250g, ₹649) is our dark-roasted blend from Coorg and Baba Budangiri. It delivers dense crema and bittersweet chocolate notes that pair especially well with Espresso Machines, Moka Pots, and South Indian Filters.",
+    "deterministic": false
+  },
+  {
+    "id": "kb-04",
+    "category": "Coffee preparation",
+    "intent": "brew_pourover",
+    "keywords": ["pour over", "pourover", "v60", "brew", "ratio", "water temperature", "grind", "how to make"],
+    "question": "How should I brew Daily Brew coffee using a Pour-Over?",
+    "answer": "For a balanced Pour-Over, use a 1:15 coffee-to-water ratio (e.g., 16g medium-fine ground coffee to 240ml water at 92–94°C). Bloom with 40ml water for 35 seconds, then pour slowly in concentric circles until total brew time reaches 2:45–3:15 minutes.",
+    "deterministic": false
+  },
+  {
+    "id": "kb-05",
+    "category": "Coffee preparation",
+    "intent": "cold_brew_prep",
+    "keywords": ["cold brew", "concentrate", "dilute", "iced", "ice", "milk", "tonic"],
+    "question": "How do I prepare the Cold Brew Concentrate?",
+    "answer": "Shake the Daily Brew Cold Brew Concentrate bottle gently, then dilute 1 part concentrate with 1 part cold water, sparkling tonic, or chilled milk over ice. Each 500ml bottle makes about 8–10 servings and stays fresh refrigerated for up to 14 days after opening.",
+    "deterministic": true
+  },
+  {
+    "id": "kb-06",
+    "category": "Coffee preparation",
+    "intent": "storage_freshness",
+    "keywords": ["store", "storage", "fresh", "shelf life", "expiry", "roast date", "airtight"],
+    "question": "How should I store my coffee beans and how long do they stay fresh?",
+    "answer": "Store beans or grounds in an opaque, airtight container in a cool, dry cupboard away from sunlight and moisture (avoid refrigerating beans). All Daily Brew packs are roasted in small batches and taste best within 60 days of the roast date.",
+    "deterministic": false
+  },
+  {
+    "id": "kb-07",
+    "category": "Shipping",
+    "intent": "shipping_cost",
+    "keywords": ["shipping", "free shipping", "shipping fee", "delivery charge", "cost", "dispatch"],
+    "question": "What are Daily Brew's shipping charges and dispatch times?",
+    "answer": "Orders are roasted and dispatched within 24–48 business hours. Standard shipping is free on orders above ₹999 (and ₹69 flat fee for orders under ₹999 across India).",
+    "deterministic": true
+  },
+  {
+    "id": "kb-08",
+    "category": "Delivery",
+    "intent": "delivery_timeline",
+    "keywords": ["delivery", "how long", "days", "arrive", "eta", "metro", "pincode", "when will"],
+    "question": "How long does delivery take?",
+    "answer": "Standard delivery takes 2–4 business days in metro cities and 4–7 business days for other serviceable pin codes after dispatch. Once shipped, you receive an AWB tracking number via email and SMS.",
+    "deterministic": true
+  },
+  {
+    "id": "kb-09",
+    "category": "Delivery",
+    "intent": "delivery_delay",
+    "keywords": ["delayed", "late", "not delivered", "stuck", "7 days", "overdue", "missing"],
+    "question": "What should I do if my order has been shipped for over 7 days and hasn't arrived?",
+    "answer": "If your shipment has been in transit for more than 7 days without delivery, our support team automatically flags it for priority courier escalation. Share your Order ID or AWB number with our Order Support team so they can raise an urgent trace with the carrier.",
+    "deterministic": false
+  },
+  {
+    "id": "kb-10",
+    "category": "Returns",
+    "intent": "return_policy",
+    "keywords": ["return", "exchange", "replace", "damaged", "wrong item", "broken", "policy"],
+    "question": "What is the return and replacement policy?",
+    "answer": "Because roasted coffee is a perishable food product, opened coffee packs cannot be returned. However, if you receive a damaged, defective, or incorrect item (including brewing gear), contact us within 48 hours of delivery with a photo for a free replacement or full refund.",
+    "deterministic": true
+  },
+  {
+    "id": "kb-11",
+    "category": "Refunds",
+    "intent": "refund_timeline",
+    "keywords": ["refund", "money back", "cancelled", "how long refund", "credit", "bank"],
+    "question": "How long do refunds take to process?",
+    "answer": "Approved refunds are initiated within 24–48 hours and typically reflect in your original payment method (UPI, card, or net banking) within 5–7 business days.",
+    "deterministic": true
+  },
+  {
+    "id": "kb-12",
+    "category": "Payments",
+    "intent": "payment_methods",
+    "keywords": ["payment", "pay", "upi", "card", "credit", "debit", "cod", "cash on delivery", "net banking"],
+    "question": "What payment methods does Daily Brew accept?",
+    "answer": "We accept UPI (GPay, PhonePe, Paytm), major Credit and Debit Cards, Net Banking, and Cash on Delivery (COD) on orders up to ₹3,000.",
+    "deterministic": true
+  },
+  {
+    "id": "kb-13",
+    "category": "Discounts",
+    "intent": "active_discounts",
+    "keywords": ["discount", "offer", "promo", "coupon", "code", "brew15", "sale"],
+    "question": "Are there any active discount codes or offers?",
+    "answer": "Yes! Use code BREW15 for 15% off orders above ₹999 plus free standard shipping during our Winter Roast Reserve promotion. All product pages also display current per-item markdowns.",
+    "deterministic": true
+  },
+  {
+    "id": "kb-14",
+    "category": "Account support",
+    "intent": "account_help",
+    "keywords": ["account", "login", "password", "profile", "email", "phone update"],
+    "question": "Do I need an account to place an order or update my contact details?",
+    "answer": "You can browse and place orders as a guest or registered customer using your phone number and email. To update your delivery phone number or address before dispatch, contact Order Support with your Order ID.",
+    "deterministic": false
+  },
+  {
+    "id": "kb-15",
+    "category": "Order support",
+    "intent": "track_order",
+    "keywords": ["track", "tracking", "awb", "order status", "where is my order", "check order", "order id"],
+    "question": "How can I track my order or check my order status?",
+    "answer": "You can track your order using your Order ID (e.g., DB-10001), registered phone number, or AWB tracking number. Share your Order ID or AWB with me or our Order Support team to look up the latest status.",
+    "deterministic": false
+  },
+  {
+    "id": "kb-16",
+    "category": "Order support",
+    "intent": "cancel_order",
+    "keywords": ["cancel", "cancellation", "stop order", "modify order"],
+    "question": "Can I cancel or modify my order?",
+    "answer": "Orders in 'Pending' or 'Processing' status can be cancelled or modified free of charge before dispatch. Once an order moves to 'Shipped', it cannot be cancelled, though you may refuse delivery and request a refund upon return.",
+    "deterministic": false
+  },
+  {
+    "id": "kb-17",
+    "category": "Store policies",
+    "intent": "privacy_security",
+    "keywords": ["privacy", "data", "security", "safe", "personal information", "policy"],
+    "question": "How does Daily Brew protect customer privacy and payment data?",
+    "answer": "Daily Brew never stores raw card details, validates all order totals server-side, and restricts customer order lookups to authorized support workflows without exposing private customer records to external AI services.",
+    "deterministic": true
+  },
+  {
+    "id": "kb-18",
+    "category": "General questions",
+    "intent": "about_daily_brew",
+    "keywords": ["daily brew", "about", "company", "who are you", "support hours", "contact", "hours"],
+    "question": "What is Daily Brew and what are your support hours?",
+    "answer": "Daily Brew is a specialty coffee & precision brewing brand crafting small-batch Indian single-origin roasts and brewing gear. Customer support is available Monday–Saturday, 9:00 AM to 7:00 PM IST.",
+    "deterministic": true
+  },
+  {
+    "id": "kb-19",
+    "category": "Coffee preparation",
+    "intent": "cold_brew_storage",
+    "keywords": ["refrigerated", "7 days", "kitne din", "chalega", "after opening", "last", "2-6"],
+    "question": "How long does Daily Brew cold brew last after opening?",
+    "answer": "Keep Daily Brew cold brew refrigerated at 2–6°C. Once opened, finish within 7 days. Store coffee beans in an airtight container away from sunlight and use within 4 weeks of opening.",
+    "deterministic": true
+  },
+  {
+    "id": "kb-20",
+    "category": "Coffee preparation",
+    "intent": "cold_brew_home",
+    "keywords": ["make cold brew", "at home", "12-16", "steep", "coarse", "8 parts"],
+    "question": "How do I make cold brew at home?",
+    "answer": "For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.",
+    "deterministic": true
+  },
+  {
+    "id": "kb-21",
+    "category": "Store policies",
+    "intent": "health_safety",
+    "keywords": ["pregnancy", "pregnant", "heart", "medication", "doctor", "medical", "safe", "health"],
+    "question": "Is it okay to drink Daily Brew coffee during pregnancy or with medical conditions?",
+    "answer": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, please consult your doctor before consuming. We never give medical advice.",
+    "deterministic": true
+  },
+  {
+    "id": "kb-22",
+    "category": "Products",
+    "intent": "caffeine_content",
+    "keywords": ["caffeine", "mg", "150", "60", "instant coffee", "kitna caffeine"],
+    "question": "How much caffeine is in Daily Brew cold brew and instant coffee?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg caffeine. One cup of our instant coffee has about 60 mg caffeine.",
+    "deterministic": true
+  }
+]

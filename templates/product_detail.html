@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — Daily Brew{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <a href="{{ url_for('store.products_page') }}" class="btn btn-secondary btn-sm" style="margin-bottom:1.5rem;" data-nav-link>
+      ← Back to Products
+    </a>
+
+    <div class="glass-card" style="padding:2rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:2rem; align-items:center;">
+      <div class="tilt-card" data-tilt-card style="display:grid; place-items:center; padding:1.5rem; border-radius:20px; background:rgba(0,0,0,0.28);">
+        <img src="{{ product.image }}" alt="{{ product.name }}" style="max-height:300px;" />
+      </div>
+
+      <div>
+        <div style="display:flex; gap:0.6rem; align-items:center; margin-bottom:0.75rem;">
+          <span class="category-tag">{{ product.category }}</span>
+          {% if product.discount %}
+          <span class="discount-badge">{{ product.discount }}% OFF</span>
+          {% endif %}
+        </div>
+        <h1 class="section-title" style="margin-bottom:0.75rem;">{{ product.name }}</h1>
+        <p style="color:var(--text-secondary); margin-bottom:1.25rem;">{{ product.description }}</p>
+
+        <div class="price-row">
+          <span class="price-current" style="font-size:1.9rem;">₹{{ "%.0f"|format(product.price) }}</span>
+          {% if product.original_price > product.price %}
+          <span class="price-original">₹{{ "%.0f"|format(product.original_price) }}</span>
+          {% endif %}
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0.75rem; margin:1.25rem 0; font-size:0.88rem;">
+          <div class="glass-card tilt-card" data-tilt-card data-tilt-max="6" style="padding:0.75rem;"><strong>Origin:</strong> {{ product.origin }}</div>
+          <div class="glass-card tilt-card" data-tilt-card data-tilt-max="6" style="padding:0.75rem;"><strong>Roast:</strong> {{ product.roast_level }}</div>
+          <div class="glass-card tilt-card" data-tilt-card data-tilt-max="6" style="padding:0.75rem;"><strong>Pack Size:</strong> {{ product.weight }}</div>
+          <div class="glass-card tilt-card" data-tilt-card data-tilt-max="6" style="padding:0.75rem;"><strong>Available:</strong> {{ product.available_quantity }} units</div>
+        </div>
+
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1.25rem;">
+          <strong>Tasting Notes:</strong> {{ product.tasting_notes|join(", ") }}<br />
+          <strong>Brew Methods:</strong> {{ product.brew_methods|join(", ") }}
+        </p>
+
+        <div style="display:flex; gap:0.85rem; align-items:center; flex-wrap:wrap;">
+          <input type="number" id="detail-qty" class="input-field" value="1" min="1" max="{{ product.available_quantity }}" style="width:90px;" aria-label="Quantity" />
+          <button type="button" class="btn btn-primary add-to-cart-btn" data-product-id="{{ product.id }}" data-qty-source="detail-qty">
+            Add to Cart
+          </button>
+          <a href="{{ url_for('store.cart_page') }}" class="btn btn-secondary" data-nav-link>Go to Cart</a>
+        </div>
+      </div>
+    </div>
+
+    {% if product.benefits or product.faqs or product.reviews %}
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem; margin-top:2rem;">
+      {% if product.benefits %}
+      <div class="glass-card tilt-card reveal-up" data-tilt-card data-tilt-max="4" style="padding:1.6rem; background:#F5F0E8; color:#24130F; border-color:#C69A70;">
+        <span class="eyebrow" style="color:#8F2028;">Why Daily Brew</span>
+        <h2 style="margin-top:0; color:#24130F;">Key Benefits</h2>
+        <ul style="padding-left:1.2rem; color:#3B211A;">
+          {% for b in product.benefits %}<li>{{ b }}</li>{% endfor %}
+        </ul>
+        {% if product.ingredients %}
+        <p style="font-size:0.88rem; color:#3B211A; margin-top:1rem;"><strong>Ingredients:</strong> {{ product.ingredients }}</p>
+        {% endif %}
+        {% if product.how_to_serve %}
+        <p style="font-size:0.88rem; color:#3B211A;"><strong>How to Serve:</strong> {{ product.how_to_serve }}</p>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      {% if product.faqs %}
+      <div class="glass-card tilt-card reveal-up" data-tilt-card data-tilt-max="4" style="padding:1.6rem; background:#F5F0E8; color:#24130F; border-color:#C69A70;">
+        <span class="eyebrow" style="color:#8F2028;">Questions</span>
+        <h2 style="margin-top:0; color:#24130F;">Frequently Asked Questions</h2>
+        <div style="display:flex; flex-direction:column; gap:0.85rem; font-size:0.88rem;">
+          {% for faq in product.faqs %}
+          <div>
+            <strong style="color:#8F2028; display:block;">{{ faq.q }}</strong>
+            <span style="color:#3B211A;">{{ faq.a }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      {% if product.reviews %}
+      <div class="glass-card tilt-card reveal-up" data-tilt-card data-tilt-max="4" style="padding:1.6rem; background:#F5F0E8; color:#24130F; border-color:#C69A70;">
+        <span class="eyebrow" style="color:#8F2028;">Verified Sippers</span>
+        <h2 style="margin-top:0; color:#24130F;">Customer Reviews</h2>
+        <div style="display:flex; flex-direction:column; gap:0.85rem; font-size:0.88rem;">
+          {% for rev in product.reviews %}
+          <div style="padding-bottom:0.7rem; border-bottom:1px solid rgba(168,117,80,0.35);">
+            <strong style="color:#8F2028;">{{ rev.author }} — {{ "★" * rev.rating }}</strong>
+            <p style="margin:0.25rem 0 0; color:#3B211A;">{{ rev.comment }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/store.js') }}"></script>
+{% endblock %}

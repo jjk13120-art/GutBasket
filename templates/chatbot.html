@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Brew Buddy AI Assistant — Daily Brew{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Part B — Hybrid AI Architecture</span>
+        <h1 class="section-title">Brew Buddy Assistant</h1>
+        <p class="section-sub">Uses external LLM API when configured; automatically switches to local rule-based retrieval & SQLite when offline or unconfigured.</p>
+      </div>
+      <div style="display:flex; gap:0.65rem; align-items:center;">
+        <span id="mode-indicator" class="mode-badge {% if api_configured %}ai{% else %}rule_based{% endif %}">
+          {% if api_configured %}● AI Mode ({{ provider }}){% else %}● Rule-Based Mode{% endif %}
+        </span>
+        <button type="button" id="run-eval-btn" class="btn btn-secondary btn-sm">Run 15-Question Eval</button>
+      </div>
+    </div>
+
+    <div id="fallback-alert" class="glass-card" style="padding:0.85rem 1.15rem; margin-bottom:1.25rem; border-left:3px solid var(--warning); {% if api_configured %}display:none;{% endif %}">
+      <strong>Rule-Based Mode Active:</strong>
+      <span id="fallback-alert-text">
+        {% if api_configured %}
+        External LLM is ready. If an API error occurs, Brew Buddy will automatically switch to local rule-based mode.
+        {% else %}
+        No external <code>LLM_API_KEY</code> is configured. Brew Buddy is running 100% locally using intent detection, knowledge retrieval, and SQLite.
+        {% endif %}
+      </span>
+    </div>
+
+    <div class="chat-shell reveal-up">
+      <aside class="glass-card chat-sidebar tilt-card" data-tilt-card data-tilt-max="4">
+        <div style="display:flex; align-items:center; gap:0.85rem;">
+          <div class="brew-avatar">BB</div>
+          <div>
+            <strong style="display:block;">Brew Buddy</strong>
+            <span style="font-size:0.8rem; color:var(--text-muted);">Hybrid Support Barista</span>
+          </div>
+        </div>
+
+        <div>
+          <label for="strategy-select" style="display:block; font-size:0.8rem; color:var(--text-muted); margin-bottom:0.35rem;">Prompt Strategy</label>
+          <select id="strategy-select" class="select-field">
+            <option value="optimized" selected>Optimized (Retrieval + Cache)</option>
+            <option value="baseline">Baseline (Full KB Context)</option>
+          </select>
+        </div>
+
+        <div>
+          <span style="display:block; font-size:0.8rem; color:var(--text-muted); margin-bottom:0.5rem;">Suggested Questions</span>
+          <div style="display:flex; flex-direction:column; gap:0.45rem;" id="suggested-questions">
+            <button type="button" class="filter-pill suggested-q" style="text-align:left;">What coffee products do you sell?</button>
+            <button type="button" class="filter-pill suggested-q" style="text-align:left;">Are there any active promo codes?</button>
+            <button type="button" class="filter-pill suggested-q" style="text-align:left;">How do I brew a Pour-Over?</button>
+            <button type="button" class="filter-pill suggested-q" style="text-align:left;">Check order DB-10001</button>
+            <button type="button" class="filter-pill suggested-q" style="text-align:left;">What is your return & refund policy?</button>
+          </div>
+        </div>
+
+        <button type="button" id="clear-chat-btn" class="btn btn-secondary btn-sm" style="margin-top:auto;">Clear Conversation</button>
+      </aside>
+
+      <div class="glass-card chat-window">
+        <div class="chat-header">
+          <div>
+            <strong>Live Support Session</strong>
+            <span id="chat-substatus" style="display:block; font-size:0.78rem; color:var(--text-muted);">Ready for questions</span>
+          </div>
+          <span id="last-latency" style="font-size:0.78rem; color:var(--text-muted);"></span>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+          <div class="msg-bubble assistant">
+            Welcome to Daily Brew! Ask me about our coffee roasts, brewing ratios, active discounts, shipping, returns, or share an Order ID like <strong>DB-10001</strong>.
+            <div class="msg-meta">Brew Buddy • Ready</div>
+          </div>
+        </div>
+
+        <form class="chat-input-bar" id="chat-form">
+          <input type="text" id="chat-input" class="input-field" placeholder="Ask Brew Buddy anything..." maxlength="1000" required />
+          <button type="submit" class="btn btn-primary" id="chat-send-btn">Send</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="eval-results-panel" class="glass-card" style="padding:1.5rem; margin-top:1.5rem; display:none;">
+      <h2 style="margin-top:0;">15-Question Evaluation Report (Baseline vs Optimized)</h2>
+      <div id="eval-results-body" style="font-size:0.9rem; color:var(--text-secondary);"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+{% endblock %}

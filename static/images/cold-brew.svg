@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" fill="none">
+  <defs>
+    <radialGradient id="g3" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#3c2a20" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#120c08" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bottle3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2c1910"/>
+      <stop offset="45%" stop-color="#4e2e1d"/>
+      <stop offset="100%" stop-color="#1c0f09"/>
+    </linearGradient>
+  </defs>
+  <circle cx="180" cy="160" r="135" fill="url(#g3)"/>
+  <ellipse cx="180" cy="276" rx="60" ry="12" fill="#000" fill-opacity="0.45"/>
+  <rect x="162" y="42" width="36" height="18" rx="4" fill="#c68b45"/>
+  <path d="M164 60 L196 60 L204 92 L222 118 L222 252 C222 262 214 270 204 270 L156 270 C146 270 138 262 138 252 L138 118 L156 92 Z" fill="url(#bottle3)" stroke="#d9a86c" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="146" y="142" width="68" height="86" rx="8" fill="#170e09" stroke="#d9a86c" stroke-width="1.2"/>
+  <text x="180" y="168" text-anchor="middle" fill="#f3d299" font-family="Georgia, serif" font-size="10" letter-spacing="1.5">DAILY BREW</text>
+  <text x="180" y="188" text-anchor="middle" fill="#fff7ed" font-family="sans-serif" font-weight="700" font-size="13">COLD BREW</text>
+  <text x="180" y="205" text-anchor="middle" fill="#d7b899" font-family="sans-serif" font-size="9.5" letter-spacing="1">CONCENTRATE</text>
+</svg>

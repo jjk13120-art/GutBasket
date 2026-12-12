@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" fill="none">
+  <defs>
+    <radialGradient id="g1" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#3c2415" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#120c08" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bag1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4e2e1b"/>
+      <stop offset="55%" stop-color="#2a1810"/>
+      <stop offset="100%" stop-color="#170d08"/>
+    </linearGradient>
+    <linearGradient id="gold1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3d299"/>
+      <stop offset="100%" stop-color="#c68b45"/>
+    </linearGradient>
+  </defs>
+  <circle cx="180" cy="160" r="135" fill="url(#g1)"/>
+  <ellipse cx="180" cy="272" rx="76" ry="14" fill="#000" fill-opacity="0.45"/>
+  <path d="M112 72 L248 72 L262 246 C262 256 254 264 244 264 L116 264 C106 264 98 256 98 246 Z" fill="url(#bag1)" stroke="#c68b45" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M112 72 L248 72 L244 54 L116 54 Z" fill="#3a2114" stroke="#c68b45" stroke-opacity="0.35"/>
+  <rect x="124" y="106" width="112" height="114" rx="10" fill="#1b100b" stroke="url(#gold1)" stroke-width="1.5"/>
+  <text x="180" y="136" text-anchor="middle" fill="#f3d299" font-family="Georgia, serif" font-size="13" letter-spacing="2">DAILY BREW</text>
+  <line x1="142" y1="146" x2="218" y2="146" stroke="#c68b45" stroke-opacity="0.5"/>
+  <text x="180" y="168" text-anchor="middle" fill="#fff7ed" font-family="sans-serif" font-weight="700" font-size="15">ARABICA</text>
+  <text x="180" y="186" text-anchor="middle" fill="#d7b899" font-family="sans-serif" font-size="11" letter-spacing="1.5">RESERVE</text>
+  <circle cx="180" cy="204" r="7" fill="#c68b45" fill-opacity="0.85"/>
+  <ellipse cx="90" cy="222" rx="13" ry="9" transform="rotate(-24 90 222)" fill="#4b2c19" stroke="#8a5a36"/>
+  <ellipse cx="272" cy="230" rx="12" ry="8" transform="rotate(28 272 230)" fill="#3b2112" stroke="#8a5a36"/>
+</svg>

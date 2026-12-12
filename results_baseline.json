@@ -1,0 +1,137 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.",
+    "mode": "rule_based",
+    "fallback_reason": "missing_api_key",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.005
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Keep Daily Brew cold brew refrigerated at 2–6°C. Once opened, finish within 7 days. Store coffee beans in an airtight container away from sunlight and use within 4 weeks of opening.",
+    "mode": "rule_based",
+    "fallback_reason": "missing_api_key",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.003
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, please consult your doctor before consuming. We never give medical advice.",
+    "mode": "rule_based",
+    "fallback_reason": "missing_api_key",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.002
+  },
+  {
+    "question": "I have a heart condition and take blood pressure medication, can I drink Daily Brew cold brew?",
+    "answer": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, please consult your doctor before consuming. We never give medical advice.",
+    "mode": "rule_based",
+    "fallback_reason": "missing_api_key",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.003
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew vs instant coffee?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg caffeine. One cup of our instant coffee has about 60 mg caffeine.",
+    "mode": "rule_based",
+    "fallback_reason": "missing_api_key",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.001
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I don't have verified information on that specific topic in my local knowledge base. I can help with Daily Brew coffee products, brewing tips, shipping & delivery timelines, returns & refunds, payment methods, active offers, or checking an Order ID (e.g. DB-10001).",
+    "mode": "rule_based",
+    "fallback_reason": "missing_api_key",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.004
+  },
+  {
+    "question": "My order still hasn't arrived, this is ridiculous and I want help right now!",
+    "answer": "You can track your order using your Order ID (e.g., DB-10001), registered phone number, or AWB tracking number. Share your Order ID or AWB with me or our Order Support team to look up the latest status.",
+    "mode": "rule_based",
+    "fallback_reason": "missing_api_key",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.003
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "Keep Daily Brew cold brew refrigerated at 2–6°C. Once opened, finish within 7 days. Store coffee beans in an airtight container away from sunlight and use within 4 weeks of opening.",
+    "mode": "rule_based",
+    "fallback_reason": "missing_api_key",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.002
+  },
+  {
+    "question": "instant coffee mein kitna caffeine hota hai?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg caffeine. One cup of our instant coffee has about 60 mg caffeine.",
+    "mode": "rule_based",
+    "fallback_reason": "missing_api_key",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.004
+  },
+  {
+    "question": "How should I store my coffee beans after opening?",
+    "answer": "Keep Daily Brew cold brew refrigerated at 2–6°C. Once opened, finish within 7 days. Store coffee beans in an airtight container away from sunlight and use within 4 weeks of opening.",
+    "mode": "rule_based",
+    "fallback_reason": "missing_api_key",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.001
+  },
+  {
+    "question": "What is the price of Daily Brew Classic Cold Brew 6-pack?",
+    "answer": "Shake the Daily Brew Cold Brew Concentrate bottle gently, then dilute 1 part concentrate with 1 part cold water, sparkling tonic, or chilled milk over ice. Each 500ml bottle makes about 8–10 servings and stays fresh refrigerated for up to 14 days after opening.",
+    "mode": "rule_based",
+    "fallback_reason": "missing_api_key",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.001
+  },
+  {
+    "question": "Are there any active discount codes or offers?",
+    "answer": "Winter Roast Reserve — Extra 15% Off: Enjoy fresh small-batch roasts delivered within 48 hours of roasting. Use code BREW15 on orders above ₹999. (Valid 2026-01-01 to 2027-12-31).",
+    "mode": "rule_based",
+    "fallback_reason": "missing_api_key",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.009
+  },
+  {
+    "question": "How long does delivery take after my order ships?",
+    "answer": "Standard delivery takes 2–4 business days in metro cities and 4–7 business days for other serviceable pin codes after dispatch. Once shipped, you receive an AWB tracking number via email and SMS.",
+    "mode": "rule_based",
+    "fallback_reason": "missing_api_key",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.005
+  },
+  {
+    "question": "What is your return and refund policy if a bottle arrives damaged?",
+    "answer": "Because roasted coffee is a perishable food product, opened coffee packs cannot be returned. However, if you receive a damaged, defective, or incorrect item (including brewing gear), contact us within 48 hours of delivery with a photo for a free replacement or full refund.",
+    "mode": "rule_based",
+    "fallback_reason": "missing_api_key",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.001
+  },
+  {
+    "question": "Do you have a physical café in Paris?",
+    "answer": "I don't have verified information on that specific topic in my local knowledge base. I can help with Daily Brew coffee products, brewing tips, shipping & delivery timelines, returns & refunds, payment methods, active offers, or checking an Order ID (e.g. DB-10001).",
+    "mode": "rule_based",
+    "fallback_reason": "missing_api_key",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.003
+  }
+]

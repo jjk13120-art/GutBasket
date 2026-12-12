@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% block title %}Order Support Dashboard — Daily Brew{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Part C — Internal Operations</span>
+        <h1 class="section-title">Order Support Dashboard</h1>
+        <p class="section-sub">SQLite-backed order search, automated support flags, CSV import, and editable customer replies. Seeded orders are marked as synthetic test data.</p>
+      </div>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <button type="button" id="open-csv-modal-btn" class="btn btn-primary btn-sm">Import Orders CSV</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="glass-card stat-card tilt-card reveal-up" data-tilt-card data-tilt-max="6">
+        <span class="stat-label">Total Orders</span>
+        <div class="stat-value" data-count-target="{{ stats.total_orders }}">{{ stats.total_orders }}</div>
+      </div>
+      <div class="glass-card stat-card tilt-card reveal-up" data-tilt-card data-tilt-max="6">
+        <span class="stat-label">Delivered</span>
+        <div class="stat-value" data-count-target="{{ stats.status_counts.Delivered }}">{{ stats.status_counts.Delivered }}</div>
+      </div>
+      <div class="glass-card stat-card tilt-card reveal-up" data-tilt-card data-tilt-max="6">
+        <span class="stat-label">Shipped &gt; 7 Days Flag</span>
+        <div class="stat-value" style="color:var(--warning);" data-count-target="{{ stats.delayed_7d_count }}">{{ stats.delayed_7d_count }}</div>
+      </div>
+      <div class="glass-card stat-card tilt-card reveal-up" data-tilt-card data-tilt-max="6">
+        <span class="stat-label">Multi-Ticket Customers</span>
+        <div class="stat-value" style="color:var(--danger);" data-count-target="{{ stats.multi_ticket_customers_count }}">{{ stats.multi_ticket_customers_count }}</div>
+      </div>
+    </div>
+
+    <div class="flags-grid">
+      <div class="glass-card flag-card tilt-card reveal-up" data-tilt-card data-tilt-max="4">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+          <h3 style="margin:0;">⚠ Delayed Shipments (&gt; 7 Days)</h3>
+          <button type="button" class="btn btn-secondary btn-sm filter-flag-btn" data-flag="delayed_7d">Inspect in Table</button>
+        </div>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin:0.4rem 0 0.75rem;">
+          Orders marked <strong>Shipped</strong> more than 7 days ago without a delivery date.
+        </p>
+        <div style="max-height:160px; overflow-y:auto; font-size:0.83rem;">
+          {% for d in flags.delayed_shipments[:8] %}
+          <div style="display:flex; justify-content:space-between; padding:0.35rem 0; border-bottom:1px solid var(--border-subtle);">
+            <span><strong>{{ d.order_id }}</strong> — {{ d.customer_name }}</span>
+            <span style="color:var(--warning);">{{ d.days_since_shipped }}d in transit</span>
+          </div>
+          {% else %}
+          <span style="color:var(--text-muted);">No delayed shipments detected.</span>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="glass-card flag-card tilt-card reveal-up" data-tilt-card data-tilt-max="4" style="border-left-color:var(--danger);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+          <h3 style="margin:0;">⚑ Repeat Open Support Tickets</h3>
+          <button type="button" class="btn btn-secondary btn-sm filter-flag-btn" data-flag="multi_ticket">Inspect in Table</button>
+        </div>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin:0.4rem 0 0.75rem;">
+          Customers currently holding more than one <strong>Open</strong> support ticket.
+        </p>
+        <div style="max-height:160px; overflow-y:auto; font-size:0.83rem;">
+          {% for m in flags.multi_ticket_customers[:8] %}
+          <div style="display:flex; justify-content:space-between; padding:0.35rem 0; border-bottom:1px solid var(--border-subtle);">
+            <span><strong>{{ m.customer_name }}</strong> ({{ m.customer_phone }})</span>
+            <span style="color:var(--danger);">{{ m.open_ticket_count }} open</span>
+          </div>
+          {% else %}
+          <span style="color:var(--text-muted);">No customers with multiple open tickets.</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card" style="padding:1.35rem;">
+      <form id="order-search-form" style="display:grid; grid-template-columns:2fr 1fr 1fr auto auto; gap:0.75rem; margin-bottom:1.25rem;">
+        <input type="text" id="order-q" class="input-field" placeholder="Search by Phone, Order ID (DB-10001), or AWB..." />
+        <select id="order-search-by" class="select-field">
+          <option value="all">All Fields</option>
+          <option value="phone">Phone Number</option>
+          <option value="order_id">Order ID</option>
+          <option value="awb">AWB Number</option>
+        </select>
+        <select id="order-status-filter" class="select-field">
+          <option value="">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="Processing">Processing</option>
+          <option value="Shipped">Shipped</option>
+          <option value="Delivered">Delivered</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+        <button type="submit" class="btn btn-primary btn-sm">Search</button>
+        <button type="button" id="reset-filters-btn" class="btn btn-secondary btn-sm">Reset</button>
+      </form>
+
+      <div class="table-wrap">
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Phone</th>
+              <th>Product</th>
+              <th>Amount</th>
+              <th>Order Date</th>
+              <th>Status</th>
+              <th>Payment</th>
+              <th>AWB / Flags</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="orders-tbody">
+            {% for o in initial_orders.orders %}
+            <tr>
+              <td><strong>{{ o.order_id }}</strong> {% if o.is_synthetic %}<span style="font-size:0.7rem; color:var(--text-muted);">(SYN)</span>{% endif %}</td>
+              <td>{{ o.customer_name }}</td>
+              <td>{{ o.customer_phone }}</td>
+              <td>{{ o.product }}</td>
+              <td>₹{{ "%.2f"|format(o.order_amount) }}</td>
+              <td>{{ o.order_date[:10] }}</td>
+              <td><span class="status-badge status-{{ o.order_status }}">{{ o.order_status }}</span></td>
+              <td>{{ o.payment_status }}</td>
+              <td>
+                {{ o.awb_number or "—" }}
+                {% if o.flag_delayed_7d %}<span class="status-badge" style="background:rgba(251,191,36,0.2); color:#fde68a;">&gt;7d</span>{% endif %}
+                {% if o.flag_multi_ticket %}<span class="status-badge" style="background:rgba(248,113,113,0.2); color:#fca5a5;">Tickets</span>{% endif %}
+              </td>
+              <td>
+                <button type="button" class="btn btn-secondary btn-sm open-reply-btn" data-order-id="{{ o.order_id }}">Reply</button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1rem; font-size:0.85rem;">
+        <span id="pagination-info">Page {{ initial_orders.page }} of {{ initial_orders.total_pages }} ({{ initial_orders.total }} orders)</span>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="button" id="prev-page-btn" class="btn btn-secondary btn-sm">← Prev</button>
+          <button type="button" id="next-page-btn" class="btn btn-secondary btn-sm">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Suggested Reply Modal -->
+<div class="modal-backdrop" id="reply-modal">
+  <div class="glass-card modal-panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+      <h2 style="margin:0;">Suggested Customer Reply — <span id="reply-modal-oid"></span></h2>
+      <button type="button" class="btn btn-secondary btn-sm" id="close-reply-modal">Close</button>
+    </div>
+    <label for="reply-template-select" style="display:block; font-size:0.82rem; color:var(--text-muted); margin-bottom:0.35rem;">Reply Template</label>
+    <select id="reply-template-select" class="select-field" style="margin-bottom:0.85rem;">
+      <option value="auto">Auto-Detect from Order Status</option>
+      <option value="order_confirmation">Order Confirmation</option>
+      <option value="order_processing">Order Processing</option>
+      <option value="shipping_update">Shipping Update</option>
+      <option value="delivery_delay">Delivery Delay (&gt;7 Days)</option>
+      <option value="delivered_order">Delivered Order</option>
+      <option value="refund_info">Refund Information</option>
+      <option value="cancellation_info">Cancellation Information</option>
+    </select>
+    <textarea id="reply-textarea" class="textarea-field" rows="7"></textarea>
+    <div style="display:flex; justify-content:flex-end; gap:0.65rem; margin-top:1rem;">
+      <button type="button" class="btn btn-primary btn-sm" id="copy-reply-btn">Copy Reply</button>
+    </div>
+  </div>
+</div>
+
+<!-- CSV Import Modal -->
+<div class="modal-backdrop" id="csv-modal">
+  <div class="glass-card modal-panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+      <h2 style="margin:0;">Import Orders CSV</h2>
+      <button type="button" class="btn btn-secondary btn-sm" id="close-csv-modal">Close</button>
+    </div>
+    <p style="font-size:0.85rem; color:var(--text-muted);">
+      Required columns: <code>order_id, customer_name, customer_phone, customer_email, product, order_amount, order_date, order_status, payment_status</code>. Duplicate <code>order_id</code> rows are safely skipped.
+    </p>
+    <form id="csv-upload-form">
+      <input type="file" id="csv-file-input" accept=".csv" class="input-field" required />
+      <div style="display:flex; justify-content:flex-end; margin-top:1rem;">
+        <button type="submit" class="btn btn-primary btn-sm">Upload & Validate</button>
+      </div>
+    </form>
+    <div id="csv-result" style="margin-top:1rem; font-size:0.86rem;"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

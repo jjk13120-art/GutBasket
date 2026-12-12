@@ -1,0 +1,43 @@
+# Environment & Secrets
+.env
+.env.local
+*.key
+*.pem
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python Cache & Build
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Database & Local Runtime Data
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Logs & Temp Files
+logs/
+*.log
+tmp/
+temp/
+ai-logs/*.tmp
+
+# IDE & OS Files
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+.DS_Store

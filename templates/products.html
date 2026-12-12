@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Products — Daily Brew Tech Suite{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Daily Brew Catalog</span>
+        <h1 class="section-title">Coffee Blends & Brewing Gear</h1>
+        <p class="section-sub">Loaded dynamically from <code>data/products.json</code>. Hover or tap cards for 3D depth.</p>
+      </div>
+      <div class="filter-pills" id="category-filters">
+        <button type="button" class="filter-pill active" data-category="all">All</button>
+        {% for cat in categories %}
+        <button type="button" class="filter-pill" data-category="{{ cat }}">{{ cat }}</button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="products-grid" id="catalog-grid">
+      {% for p in products %}
+      <article class="product-card tilt-card reveal-up" data-tilt-card data-category="{{ p.category }}">
+        <div class="product-card-top">
+          <span class="category-tag">{{ p.category }}</span>
+          {% if p.discount %}
+          <span class="discount-badge">{{ p.discount }}% OFF</span>
+          {% endif %}
+        </div>
+        <a href="{{ url_for('store.product_detail', product_id=p.id) }}" class="product-media" data-nav-link>
+          <img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy" />
+        </a>
+        <h2 class="product-title">{{ p.name }}</h2>
+        <p class="product-desc">{{ p.description }}</p>
+        <div class="price-row">
+          <span class="price-current">₹{{ "%.0f"|format(p.price) }}</span>
+          {% if p.original_price > p.price %}
+          <span class="price-original">₹{{ "%.0f"|format(p.original_price) }}</span>
+          {% endif %}
+          <span style="margin-left:auto; font-size:0.78rem; color:var(--text-muted);">Stock: {{ p.available_quantity }}</span>
+        </div>
+        <div class="product-actions">
+          <button type="button" class="btn btn-primary btn-sm add-to-cart-btn" data-product-id="{{ p.id }}">
+            Add to Cart
+          </button>
+          <a href="{{ url_for('store.product_detail', product_id=p.id) }}" class="btn btn-secondary btn-sm" data-nav-link>
+            View Details
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/store.js') }}"></script>
+{% endblock %}

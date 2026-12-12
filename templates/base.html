@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" class="{% block html_class %}{% endblock %}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>{% block title %}Daily Brew Tech Suite{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238F2028'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23F5F0E8'%3EDB%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62.5..125,100..900&family=Inter:wght@300..800&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/3d-effects.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}" />
+  {% block head_extra %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  {% if not is_hero_page %}
+  <div class="ambient-3d-world" id="ambient-3d-world" aria-hidden="true">
+    <div class="ambient-orb orb-espresso"></div>
+    <div class="ambient-orb orb-caramel"></div>
+    <div class="ambient-orb orb-copper"></div>
+    <div class="ambient-ring"></div>
+    <span class="ambient-bean ab-1"></span>
+    <span class="ambient-bean ab-2"></span>
+    <span class="ambient-bean ab-3"></span>
+    <span class="ambient-bean ab-4"></span>
+    <span class="ambient-particle ap-1"></span>
+    <span class="ambient-particle ap-2"></span>
+  </div>
+  {% endif %}
+
+  <header class="unified-header {% if is_hero_page %}is-overlay{% endif %}" id="unified-header">
+    <div class="unified-nav-inner">
+      <a href="{{ url_for('store.index') }}" class="unified-logo" data-nav-link>Daily Brew</a>
+
+      <nav class="unified-links" id="nav-links" aria-label="Primary">
+        <a href="{{ url_for('store.index') }}" class="unified-link {% if request.endpoint == 'store.index' %}active{% endif %}" data-nav-link>Home</a>
+        <a href="{{ url_for('store.products_page') }}" class="unified-link {% if request.endpoint in ['store.products_page', 'store.product_detail'] %}active{% endif %}" data-nav-link>Products</a>
+        <a href="{{ url_for('chat.chatbot_page') }}" class="unified-link {% if request.endpoint == 'chat.chatbot_page' %}active{% endif %}" data-nav-link>Brew Buddy AI</a>
+        <a href="{{ url_for('orders.dashboard_page') }}" class="unified-link {% if request.endpoint == 'orders.dashboard_page' %}active{% endif %}" data-nav-link>Order Support</a>
+      </nav>
+
+      <div class="unified-actions">
+        <a href="{{ url_for('store.products_page') }}" class="unified-search" aria-label="Browse Products" data-nav-link>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <circle cx="10.5" cy="10.5" r="7"></circle>
+            <line x1="16" y1="16" x2="21.5" y2="21.5"></line>
+          </svg>
+        </a>
+        {% if not is_hero_page %}
+        <button type="button" class="unified-motion-btn" id="reduced-motion-toggle" title="Toggle Reduced Motion" aria-pressed="false">
+          <span class="motion-label">Motion</span>
+        </button>
+        {% endif %}
+        <a href="{{ url_for('store.cart_page') }}" class="unified-cart" id="cart" data-nav-link aria-label="Cart, {{ cart_count }} {{ 'item' if cart_count == 1 else 'items' }}">
+          Cart<span class="badge {% if cart_count == 0 %}is-empty{% endif %}" id="nav-cart-count">{{ cart_count }}</span>
+        </a>
+        <button type="button" class="unified-mobile-btn" id="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  {% if active_offer and not is_hero_page %}
+  <div class="promo-banner" role="region" aria-label="Active Promotional Offer">
+    <div class="container promo-banner-inner">
+      <span class="promo-pill">{{ active_offer.badge }}</span>
+      <strong>{{ active_offer.title }}</strong>
+      <span>{{ active_offer.description }}</span>
+      <span class="promo-code-chip">{{ active_offer.discount_code }}</span>
+    </div>
+  </div>
+  {% endif %}
+
+  <main id="page-stage" class="page-stage is-entering">
+    {% block content %}{% endblock %}
+  </main>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  {% if not is_hero_page %}
+  <footer class="site-footer">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+      <span>© 2026 Daily Brew Tech Suite — Luxury Cold Brew &amp; Hybrid AI Platform</span>
+      <span>Full-Stack Flask • Hybrid AI + Rule-Based Fallback • SQLite Support Platform</span>
+    </div>
+  </footer>
+  {% endif %}
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/navigation.js') }}"></script>
+  {% if not is_hero_page %}
+  <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+  {% endif %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>
