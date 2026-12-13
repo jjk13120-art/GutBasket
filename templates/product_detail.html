@@ -8,8 +8,8 @@
       ← Back to Products
     </a>
 
-    <div class="glass-card" style="padding:2rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:2rem; align-items:center;">
-      <div class="tilt-card" data-tilt-card style="display:grid; place-items:center; padding:1.5rem; border-radius:20px; background:rgba(0,0,0,0.28);">
+    <div class="glass-card" style="padding:2rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:2.25rem; align-items:center;">
+      <div class="tilt-card" data-tilt-card style="display:grid; place-items:center; padding:2rem; border-radius:20px; background:linear-gradient(145deg, #DCE7F2, #FBF1DF);">
         <img src="{{ product.image }}" alt="{{ product.name }}" style="max-height:300px;" />
       </div>
 
@@ -21,7 +21,7 @@
           {% endif %}
         </div>
         <h1 class="section-title" style="margin-bottom:0.75rem;">{{ product.name }}</h1>
-        <p style="color:var(--text-secondary); margin-bottom:1.25rem;">{{ product.description }}</p>
+        <p style="color:var(--ink-soft); margin-bottom:1.25rem;">{{ product.description }}</p>
 
         <div class="price-row">
           <span class="price-current" style="font-size:1.9rem;">₹{{ "%.0f"|format(product.price) }}</span>
@@ -37,7 +37,7 @@
           <div class="glass-card tilt-card" data-tilt-card data-tilt-max="6" style="padding:0.75rem;"><strong>Available:</strong> {{ product.available_quantity }} units</div>
         </div>
 
-        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1.25rem;">
+        <p style="font-size:0.88rem; color:var(--ink-soft); margin-bottom:1.25rem;">
           <strong>Tasting Notes:</strong> {{ product.tasting_notes|join(", ") }}<br />
           <strong>Brew Methods:</strong> {{ product.brew_methods|join(", ") }}
         </p>
@@ -55,30 +55,30 @@
     {% if product.benefits or product.faqs or product.reviews %}
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem; margin-top:2rem;">
       {% if product.benefits %}
-      <div class="glass-card tilt-card reveal-up" data-tilt-card data-tilt-max="4" style="padding:1.6rem; background:#F5F0E8; color:#24130F; border-color:#C69A70;">
-        <span class="eyebrow" style="color:#8F2028;">Why Daily Brew</span>
-        <h2 style="margin-top:0; color:#24130F;">Key Benefits</h2>
-        <ul style="padding-left:1.2rem; color:#3B211A;">
+      <div class="glass-card tilt-card reveal-up" data-tilt-card data-tilt-max="4" style="padding:1.6rem; background:var(--sage-soft); border-color:rgba(27,107,80,0.22);">
+        <span class="eyebrow" style="color:var(--sage);">Why Daily Brew</span>
+        <h2 style="margin-top:0;">Key Benefits</h2>
+        <ul style="padding-left:1.2rem; color:var(--ink-soft);">
           {% for b in product.benefits %}<li>{{ b }}</li>{% endfor %}
         </ul>
         {% if product.ingredients %}
-        <p style="font-size:0.88rem; color:#3B211A; margin-top:1rem;"><strong>Ingredients:</strong> {{ product.ingredients }}</p>
+        <p style="font-size:0.88rem; color:var(--ink-soft); margin-top:1rem;"><strong>Ingredients:</strong> {{ product.ingredients }}</p>
         {% endif %}
         {% if product.how_to_serve %}
-        <p style="font-size:0.88rem; color:#3B211A;"><strong>How to Serve:</strong> {{ product.how_to_serve }}</p>
+        <p style="font-size:0.88rem; color:var(--ink-soft);"><strong>How to Serve:</strong> {{ product.how_to_serve }}</p>
         {% endif %}
       </div>
       {% endif %}
 
       {% if product.faqs %}
-      <div class="glass-card tilt-card reveal-up" data-tilt-card data-tilt-max="4" style="padding:1.6rem; background:#F5F0E8; color:#24130F; border-color:#C69A70;">
-        <span class="eyebrow" style="color:#8F2028;">Questions</span>
-        <h2 style="margin-top:0; color:#24130F;">Frequently Asked Questions</h2>
+      <div class="glass-card tilt-card reveal-up" data-tilt-card data-tilt-max="4" style="padding:1.6rem; background:var(--ice); border-color:rgba(30,68,112,0.2);">
+        <span class="eyebrow" style="color:var(--cobalt);">Questions</span>
+        <h2 style="margin-top:0;">Frequently Asked Questions</h2>
         <div style="display:flex; flex-direction:column; gap:0.85rem; font-size:0.88rem;">
           {% for faq in product.faqs %}
           <div>
-            <strong style="color:#8F2028; display:block;">{{ faq.q }}</strong>
-            <span style="color:#3B211A;">{{ faq.a }}</span>
+            <strong style="color:var(--cobalt); display:block;">{{ faq.q }}</strong>
+            <span style="color:var(--ink-soft);">{{ faq.a }}</span>
           </div>
           {% endfor %}
         </div>
@@ -86,14 +86,14 @@
       {% endif %}
 
       {% if product.reviews %}
-      <div class="glass-card tilt-card reveal-up" data-tilt-card data-tilt-max="4" style="padding:1.6rem; background:#F5F0E8; color:#24130F; border-color:#C69A70;">
-        <span class="eyebrow" style="color:#8F2028;">Verified Sippers</span>
-        <h2 style="margin-top:0; color:#24130F;">Customer Reviews</h2>
+      <div class="glass-card tilt-card reveal-up" data-tilt-card data-tilt-max="4" style="padding:1.6rem; background:var(--saffron-soft); border-color:rgba(214,140,34,0.25);">
+        <span class="eyebrow" style="color:var(--terracotta);">Verified Sippers</span>
+        <h2 style="margin-top:0;">Customer Reviews</h2>
         <div style="display:flex; flex-direction:column; gap:0.85rem; font-size:0.88rem;">
           {% for rev in product.reviews %}
-          <div style="padding-bottom:0.7rem; border-bottom:1px solid rgba(168,117,80,0.35);">
-            <strong style="color:#8F2028;">{{ rev.author }} — {{ "★" * rev.rating }}</strong>
-            <p style="margin:0.25rem 0 0; color:#3B211A;">{{ rev.comment }}</p>
+          <div style="padding-bottom:0.7rem; border-bottom:1px solid rgba(18,20,23,0.1);">
+            <strong style="color:var(--terracotta);">{{ rev.author }} — {{ "★" * rev.rating }}</strong>
+            <p style="margin:0.25rem 0 0; color:var(--ink-soft);">{{ rev.comment }}</p>
           </div>
           {% endfor %}
         </div>

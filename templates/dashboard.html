@@ -26,11 +26,11 @@
       </div>
       <div class="glass-card stat-card tilt-card reveal-up" data-tilt-card data-tilt-max="6">
         <span class="stat-label">Shipped &gt; 7 Days Flag</span>
-        <div class="stat-value" style="color:var(--warning);" data-count-target="{{ stats.delayed_7d_count }}">{{ stats.delayed_7d_count }}</div>
+        <div class="stat-value" style="color:var(--saffron);" data-count-target="{{ stats.delayed_7d_count }}">{{ stats.delayed_7d_count }}</div>
       </div>
       <div class="glass-card stat-card tilt-card reveal-up" data-tilt-card data-tilt-max="6">
         <span class="stat-label">Multi-Ticket Customers</span>
-        <div class="stat-value" style="color:var(--danger);" data-count-target="{{ stats.multi_ticket_customers_count }}">{{ stats.multi_ticket_customers_count }}</div>
+        <div class="stat-value" style="color:var(--plum);" data-count-target="{{ stats.multi_ticket_customers_count }}">{{ stats.multi_ticket_customers_count }}</div>
       </div>
     </div>
 
@@ -47,7 +47,7 @@
           {% for d in flags.delayed_shipments[:8] %}
           <div style="display:flex; justify-content:space-between; padding:0.35rem 0; border-bottom:1px solid var(--border-subtle);">
             <span><strong>{{ d.order_id }}</strong> — {{ d.customer_name }}</span>
-            <span style="color:var(--warning);">{{ d.days_since_shipped }}d in transit</span>
+            <span style="color:#9A5F0A; font-weight:600;">{{ d.days_since_shipped }}d in transit</span>
           </div>
           {% else %}
           <span style="color:var(--text-muted);">No delayed shipments detected.</span>
@@ -55,7 +55,7 @@
         </div>
       </div>
 
-      <div class="glass-card flag-card tilt-card reveal-up" data-tilt-card data-tilt-max="4" style="border-left-color:var(--danger);">
+      <div class="glass-card flag-card tilt-card reveal-up" data-tilt-card data-tilt-max="4" style="border-left-color:var(--plum);">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
           <h3 style="margin:0;">⚑ Repeat Open Support Tickets</h3>
           <button type="button" class="btn btn-secondary btn-sm filter-flag-btn" data-flag="multi_ticket">Inspect in Table</button>
@@ -67,7 +67,7 @@
           {% for m in flags.multi_ticket_customers[:8] %}
           <div style="display:flex; justify-content:space-between; padding:0.35rem 0; border-bottom:1px solid var(--border-subtle);">
             <span><strong>{{ m.customer_name }}</strong> ({{ m.customer_phone }})</span>
-            <span style="color:var(--danger);">{{ m.open_ticket_count }} open</span>
+            <span style="color:var(--plum); font-weight:600;">{{ m.open_ticket_count }} open</span>
           </div>
           {% else %}
           <span style="color:var(--text-muted);">No customers with multiple open tickets.</span>
